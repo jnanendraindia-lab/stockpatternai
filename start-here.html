@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start Here — Understand StockPatternAI in Minutes</title>
+<meta name="description" content="New to StockPatternAI? Listen to the honest answers, read the 4-page guide, and see why it was built. 20 years of seasonal pattern record — wins and losses both shown.">
+<style>
+  :root{
+    --navy:#070d1a;
+    --navy2:#0b1628;
+    --card:rgba(255,255,255,.045);
+    --card-border:rgba(255,255,255,.09);
+    --teal:#2dd4bf;
+    --green:#4ade80;
+    --text:#f4f7fb;
+    --muted:#a7b4c8;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(45,212,191,.14), transparent 60%),
+      radial-gradient(800px 480px at -10% 30%, rgba(59,130,246,.12), transparent 60%),
+      linear-gradient(180deg,var(--navy) 0%,var(--navy2) 55%,var(--navy) 100%);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+
+  /* ---------- Hero ---------- */
+  header{padding:44px 0 8px;text-align:center}
+  .logo{width:128px;height:auto;display:block;margin:0 auto 26px}
+  .eyebrow{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--teal);
+    border:1px solid rgba(45,212,191,.35);border-radius:999px;
+    padding:6px 14px;margin-bottom:22px;background:rgba(45,212,191,.07);
+  }
+  .hook{font-size:clamp(30px,6.4vw,52px);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+  .hook .fear{color:var(--teal)}
+  .hook-hi{margin-top:10px;font-size:clamp(16px,3.4vw,20px);color:var(--muted);font-style:italic}
+  h1{margin-top:30px;font-size:clamp(22px,4.6vw,32px);font-weight:750;line-height:1.25}
+  .proof{
+    margin:22px auto 0;max-width:720px;color:var(--muted);
+    font-size:clamp(15px,3.2vw,17px);
+  }
+  .proof strong{color:var(--text);font-weight:700}
+  .stats{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+    margin:30px 0 6px;
+  }
+  @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{
+    background:var(--card);border:1px solid var(--card-border);
+    border-radius:var(--radius);padding:18px 12px;text-align:center;
+  }
+  .stat .num{font-size:clamp(22px,5vw,30px);font-weight:800;line-height:1.1}
+  .stat .num .both{color:var(--teal)}
+  .stat .lbl{margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.4}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:52px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-head h2{font-size:clamp(24px,5vw,32px);font-weight:800;letter-spacing:-.01em}
+  .sec-head .hi{color:var(--teal);font-weight:700;font-size:clamp(16px,3.6vw,20px)}
+  .sec-sub{color:var(--muted);font-size:15.5px;margin-bottom:20px;max-width:680px}
+  .grid{display:grid;gap:14px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--card-border);
+    border-radius:var(--radius);padding:22px;
+  }
+  .card .tag{
+    display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--navy);background:var(--teal);
+    border-radius:999px;padding:4px 11px;margin-bottom:12px;
+  }
+  .card .tag.green{background:var(--green)}
+  .card h3{font-size:19px;font-weight:750;line-height:1.3}
+  .card p{color:var(--muted);font-size:14.5px;margin-top:7px}
+  .card .meta{margin-top:12px;font-size:13px;color:var(--muted)}
+  .card .meta strong{color:var(--text)}
+  audio{width:100%;margin-top:16px;height:44px}
+  .dl-btn{
+    display:inline-flex;align-items:center;gap:9px;margin-top:18px;
+    background:linear-gradient(135deg,var(--teal),#22c55e);
+    color:#04241c;font-weight:800;font-size:15.5px;text-decoration:none;
+    padding:13px 22px;border-radius:12px;transition:transform .15s ease,filter .15s ease;
+  }
+  .dl-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .dl-btn svg{width:18px;height:18px;flex:none}
+
+  /* ---------- Why ---------- */
+  .why{
+    background:linear-gradient(160deg,rgba(45,212,191,.09),rgba(255,255,255,.03));
+    border:1px solid rgba(45,212,191,.25);
+    border-radius:22px;padding:30px 26px;
+  }
+  .why p{font-size:clamp(16px,3.6vw,18.5px);line-height:1.75;color:#e6edf7}
+  .why p + p{margin-top:14px}
+  .why .punch{font-weight:800;color:var(--text)}
+  .why .punch .teal{color:var(--teal)}
+
+  /* ---------- CTA ---------- */
+  .cta{text-align:center;margin-top:56px}
+  .cta h2{font-size:clamp(24px,5.4vw,34px);font-weight:800;line-height:1.2}
+  .cta .sub{color:var(--muted);margin:12px auto 26px;max-width:600px;font-size:15.5px}
+  .cta-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn-primary{
+    display:inline-block;background:linear-gradient(135deg,var(--teal),#22c55e);
+    color:#04241c;font-weight:800;font-size:17px;text-decoration:none;
+    padding:16px 34px;border-radius:14px;transition:transform .15s ease,filter .15s ease;
+  }
+  .btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .btn-ghost{
+    display:inline-block;color:var(--text);font-weight:700;font-size:16px;
+    text-decoration:none;padding:15px 28px;border-radius:14px;
+    border:1px solid var(--card-border);background:var(--card);
+    transition:border-color .15s ease,transform .15s ease;
+  }
+  .btn-ghost:hover{border-color:rgba(45,212,191,.5);transform:translateY(-1px)}
+  .cta .terms{margin-top:18px;font-size:13.5px;color:var(--muted)}
+  .cta .terms strong{color:var(--text)}
+
+  footer{
+    margin-top:64px;padding-top:26px;border-top:1px solid var(--card-border);
+    text-align:center;color:var(--muted);font-size:13px;line-height:1.8;
+  }
+  footer .brand{color:var(--text);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header>
+    <img class="logo" src="logo_full.png" alt="StockPattern AI logo">
+    <div class="eyebrow">Start Here · Naye User Ke Liye</div>
+    <div class="hook">Bought on a tip.<br><span class="fear">Sold in fear.</span></div>
+    <p class="hook-hi">Tip par kharida. Dar me becha. — Galti stock ki nahi, bina plan ke faisle ki hai.</p>
+    <h1>Start here — understand StockPatternAI in minutes</h1>
+    <p class="proof">
+      <strong>20 years</strong> of seasonal pattern record · <strong>2,200+ stocks</strong> ·
+      <strong>89,000+ patterns</strong> — every pattern with its year-by-year record,
+      <strong>wins and losses both shown</strong>. No tips. No predictions. Proof you can check yourself.
+    </p>
+    <div class="stats">
+      <div class="stat"><div class="num">20 yrs</div><div class="lbl">of data, 2005 to 2026</div></div>
+      <div class="stat"><div class="num">2,200+</div><div class="lbl">NSE &amp; BSE stocks</div></div>
+      <div class="stat"><div class="num">89,000+</div><div class="lbl">seasonal patterns</div></div>
+      <div class="stat"><div class="num"><span class="both">97.7% · 58.8%</span></div><div class="lbl">Behavior Profile — both numbers, always</div></div>
+    </div>
+  </header>
+
+  <!-- ================= SUNIYE / LISTEN ================= -->
+  <section id="listen">
+    <div class="sec-head"><h2>Listen</h2><span class="hi">/ Suniye</span></div>
+    <p class="sec-sub">Padhna nahi chahte? Koi baat nahi. 14 sawaal, imaandaar jawaab — chaar minute me poori baat, bina kuch chhupaye.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Hindi Audio</span>
+        <h3>Sawaal Jawaab — Hindi</h3>
+        <p>StockPatternAI kya hai, kyon banaya gaya, guarantee hai kya, shuru kaise karein — har sawaal ka seedha jawaab.</p>
+        <audio controls preload="metadata" src="StockPatternAI_SawaalJawaab_Hindi_Audio.mp3"></audio>
+        <div class="meta">Duration <strong>4 min 18 sec</strong> · MP3</div>
+      </div>
+      <div class="card">
+        <span class="tag green">English Audio</span>
+        <h3>Questions &amp; Answers — English</h3>
+        <p>What it is, why it was built, is there a guarantee, how to start — every question answered plainly.</p>
+        <audio controls preload="metadata" src="StockPatternAI_SawaalJawaab_English_Audio.mp3"></audio>
+        <div class="meta">Duration <strong>4 min 7 sec</strong> · MP3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PADHIYE / READ ================= -->
+  <section id="read">
+    <div class="sec-head"><h2>Read</h2><span class="hi">/ Padhiye</span></div>
+    <p class="sec-sub">Ek chhoti si guide — kya milta hai, kaise istemaal karein, plan aur free trial ki poori baat. Download karke rakh lijiye, dost ko bhej dijiye.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">English Guide</span>
+        <h3>What you get on StockPatternAI</h3>
+        <p>And why you should use it — features, three simple steps, plans and the free trial, in plain English.</p>
+        <a class="dl-btn" href="StockPatternAI_New_User_Guide_English.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+          Download PDF
+        </a>
+        <div class="meta"><strong>4 pages</strong> · PDF · English</div>
+      </div>
+      <div class="card">
+        <span class="tag green">Hinglish Guide</span>
+        <h3>StockPatternAI par aapko kya milega</h3>
+        <p>Aur kyon istemaal karna chahiye — saari suvidhaayein, teen aasan kadam, plan aur free trial, aasan Hinglish me.</p>
+        <a class="dl-btn" href="StockPatternAI_New_User_Guide_Hinglish.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+          PDF Download Karein
+        </a>
+        <div class="meta"><strong>4 pages</strong> · PDF · Hinglish</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KYON BANAYA GAYA / WHY ================= -->
+  <section id="why">
+    <div class="sec-head"><h2>Why we built this</h2><span class="hi">/ Kyon banaya gaya</span></div>
+    <div class="why">
+      <p>Most traders don't lose because the market is cruel. They lose because they decide without a plan — buying on someone's tip, at the top, and selling in fear. A tip has no proof behind it, only a guess.</p>
+      <p>StockPatternAI was built to replace that guess with a record. Some stocks behave the same way at the same time of year, again and again — like a season. We show you what actually happened in those windows over 20 years, year by year. Wins shown as wins. Losses shown as losses. Nothing hidden.</p>
+      <p>We are not SEBI-registered advisors, and this is not a tip channel. There is no guarantee here — beware of anyone who offers one. The past does not promise the future. What we give you is light to decide in, instead of darkness.</p>
+      <p class="punch">Don't trust us. Check first. <span class="teal">Start with proof. Not promises.</span></p>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="cta">
+    <h2>Shuruaat muft hai. Faisla hamesha aapka.</h2>
+    <p class="sub">Create a free account, look at the record yourself, and take the 5-day VIP trial when you are ready. Learning and checking cost nothing.</p>
+    <div class="cta-btns">
+      <a class="btn-primary" href="https://stockpatternai.com">Start Free</a>
+      <a class="btn-ghost" href="https://t.me/StockSeasonSignals" target="_blank" rel="noopener">Join Telegram Channel</a>
+    </div>
+    <p class="terms"><strong>5-day VIP trial</strong> · No credit card · <strong>7-day full refund</strong> · Cancel with one message</p>
+  </section>
+
+  <footer>
+    <div class="brand">StockPatternAI</div>
+    Educational tool only · Not SEBI-registered advice · Past performance is not future results
+  </footer>
+
+</div>
+</body>
+</html>
