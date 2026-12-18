@@ -50,6 +50,10 @@
   .card p{color:var(--muted);font-size:14px;margin-top:7px;line-height:1.55}
   .card .meta{margin-top:12px;font-size:13px;color:var(--faint)}
   .card .meta strong{color:var(--ink)}
+  .video-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .video-cap{margin-top:12px;font-size:13px;color:var(--faint)}
+  .video-cap a{color:var(--blue);font-weight:700}
   audio{width:100%;margin-top:16px;height:44px}
   .dl-btn{display:inline-flex;align-items:center;gap:9px;margin-top:18px;background:var(--blue);color:#ffffff;font-weight:700;font-size:15px;text-decoration:none;padding:13px 22px;border-radius:9px;transition:filter .15s ease,transform .15s ease}
   .dl-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
@@ -96,6 +100,16 @@
       <div class="stat"><div class="num"><span class="both">97.7% · 58.8%</span></div><div class="lbl">Behavior Profile — both numbers, always</div></div>
     </div>
   </header>
+
+  <!-- ================= DEKHIYE / WATCH ================= -->
+  <section id="watch">
+    <div class="sec-head"><h2>Watch</h2><span class="hi">/ Dekhiye</span></div>
+    <p class="sec-sub">Poora platform, shuru se end tak — har menu, har button. Pehle dekhiye, phir khud jaanchiye.</p>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube-nocookie.com/embed/k4N6fSyCmBg" title="StockPatternAI — Full Platform Walkthrough | Start with Proof, Not Promises" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <p class="video-cap">13 min 22 sec · Hindi audio, Simple English text · Free · <a href="https://youtu.be/k4N6fSyCmBg">Watch on YouTube →</a></p>
+  </section>
 
   <!-- ================= SUNIYE / LISTEN ================= -->
   <section id="listen">
